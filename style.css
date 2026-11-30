@@ -1,28 +1,26 @@
 body {
     background:
-        radial-gradient(circle at 20% 20%, rgba(186, 230, 253, 0.85) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(245, 208, 254, 0.75) 0%, transparent 50%),
-        linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #fce7f3 100%) !important;
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(217, 70, 239, 0.18) 0%, transparent 50%),
+        linear-gradient(135deg, #060d1f 0%, #0d1f42 50%, #081229 100%) !important;
     min-height: 100vh;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
     color: #f8fafc !important;
 }
 
-/* 2. Frosted Glass Main Container (Exact Previous v7 Box) */
 div.bg-white {
-    background: rgba(15, 23, 42, 0.72) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
     backdrop-filter: blur(18px) !important;
     -webkit-backdrop-filter: blur(18px) !important;
     border-radius: 22px !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
     box-shadow:
-        0 25px 50px rgba(15, 23, 42, 0.25),
+        0 25px 50px rgba(0, 0, 0, 0.55),
         0 0 28px rgba(56, 189, 248, 0.22),
-        inset 0 0 18px rgba(255, 255, 255, 0.1) !important;
+        inset 0 0 18px rgba(255, 255, 255, 0.08) !important;
     color: #f8fafc !important;
 }
 
-/* 3. Headings & Text Inside the Glass Card */
 div.bg-white h1,
 div.bg-white h2 {
     color: #ffffff !important;
@@ -41,7 +39,6 @@ div.bg-white a {
     color: #7dd3fc !important;
 }
 
-/* 4. Frosted Glass Text Boxes, Selects & Textareas */
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -49,13 +46,29 @@ input[type="number"],
 input[type="tel"],
 select,
 textarea {
-    background: rgba(255, 255, 255, 0.12) !important;
+    background-color: rgba(255, 255, 255, 0.12) !important;
     border: 1px solid rgba(255, 255, 255, 0.3) !important;
     border-radius: 10px !important;
     padding: 11px 14px !important;
     color: #ffffff !important;
     box-sizing: border-box !important;
     transition: all 0.2s ease !important;
+}
+
+input[type="email"] {
+    padding-left: 42px !important;
+    background-repeat: no-repeat !important;
+    background-position: 14px center !important;
+    background-size: 18px 18px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'/%3E%3C/svg%3E") !important;
+}
+
+input[type="password"] {
+    padding-left: 42px !important;
+    background-repeat: no-repeat !important;
+    background-position: 14px center !important;
+    background-size: 18px 18px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'/%3E%3C/svg%3E") !important;
 }
 
 input::placeholder,
@@ -72,12 +85,11 @@ input:focus,
 select:focus,
 textarea:focus {
     outline: none !important;
-    background: rgba(255, 255, 255, 0.18) !important;
+    background-color: rgba(255, 255, 255, 0.18) !important;
     border-color: #38bdf8 !important;
     box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3) !important;
 }
 
-/* 5. Teal -> Cyan -> Magenta Gradient Submit Button (Sign In / Submit) */
 button[type="submit"],
 a.bg-blue-600 {
     background: linear-gradient(90deg, #065f66 0%, #0ea5e9 55%, #d946ef 100%) !important;
@@ -98,16 +110,18 @@ a.bg-blue-600:hover {
     box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5), 0 0 22px rgba(217, 70, 239, 0.4) !important;
 }
 
-/* 6. Dashboard Frosted Crystal Action Buttons (All Links Except Logout) */
 div.bg-white a:not([href="logout.php"]):not([href="register.php"]) {
     display: block !important;
     width: 100% !important;
     text-align: center !important;
-    background: rgba(255, 255, 255, 0.09) !important;
+    background-color: rgba(255, 255, 255, 0.09) !important;
+    background-repeat: no-repeat !important;
+    background-position: 18px center !important;
+    background-size: 22px 22px !important;
     border: 1px solid rgba(255, 255, 255, 0.38) !important;
     color: #ffffff !important;
     border-radius: 12px !important;
-    padding: 13px 16px !important;
+    padding: 13px 44px !important;
     font-weight: 500 !important;
     text-decoration: none !important;
     box-sizing: border-box !important;
@@ -116,22 +130,44 @@ div.bg-white a:not([href="logout.php"]):not([href="register.php"]) {
 }
 
 div.bg-white a:not([href="logout.php"]):not([href="register.php"]):hover {
-    background: rgba(56, 189, 248, 0.22) !important;
+    background-color: rgba(56, 189, 248, 0.22) !important;
     border-color: #7dd3fc !important;
     box-shadow: 0 0 16px rgba(56, 189, 248, 0.35) !important;
     transform: translateY(-1px) !important;
 }
 
-/* 7. Crystal Red Frosted Logout Button */
+div.bg-white a[href="change_password.php"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z'/%3E%3C/svg%3E") !important;
+}
+
+div.bg-white a[href="register_parcel.php"],
+div.bg-white a[href="create_rider.php"],
+div.bg-white a[href="assign_parcel.php"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'/%3E%3C/svg%3E") !important;
+}
+/
+div.bg-white a[href="seller_parcels.php"],
+div.bg-white a[href="admin_dashboard.php"],
+div.bg-white a[href="rider_parcels.php"],
+div.bg-white a[href="anonymise_parcels.php"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4'/%3E%3C/svg%3E") !important;
+}
+
+div.bg-white a[href="track.php"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'/%3E%3C/svg%3E") !important;
+}
+
 div.bg-white a[href="logout.php"] {
     display: block !important;
     width: 100% !important;
     text-align: center !important;
-    background: linear-gradient(135deg, rgba(239, 68, 68, 0.28) 0%, rgba(185, 28, 28, 0.35) 100%) !important;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23fecaca' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M5.636 5.636a9 9 0 1012.728 0M12 3v9'/%3E%3C/svg%3E") 18px center / 22px 22px no-repeat,
+        linear-gradient(135deg, rgba(239, 68, 68, 0.28) 0%, rgba(185, 28, 28, 0.35) 100%) !important;
     border: 1px solid rgba(252, 165, 165, 0.65) !important;
     color: #fecaca !important;
     border-radius: 12px !important;
-    padding: 13px 16px !important;
+    padding: 13px 44px !important;
     font-weight: 600 !important;
     text-decoration: none !important;
     box-sizing: border-box !important;
@@ -140,14 +176,15 @@ div.bg-white a[href="logout.php"] {
 }
 
 div.bg-white a[href="logout.php"]:hover {
-    background: linear-gradient(135deg, rgba(239, 68, 68, 0.65) 0%, rgba(220, 38, 38, 0.75) 100%) !important;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M5.636 5.636a9 9 0 1012.728 0M12 3v9'/%3E%3C/svg%3E") 18px center / 22px 22px no-repeat,
+        linear-gradient(135deg, rgba(239, 68, 68, 0.65) 0%, rgba(220, 38, 38, 0.75) 100%) !important;
     border-color: #fca5a5 !important;
     color: #ffffff !important;
     box-shadow: 0 0 20px rgba(239, 68, 68, 0.55) !important;
     transform: translateY(-1px) !important;
 }
 
-/* 8. Error / Success Alert Banners on Glass */
 div.bg-red-100 {
     background: rgba(239, 68, 68, 0.22) !important;
     border: 1px solid rgba(252, 165, 165, 0.5) !important;
@@ -161,7 +198,6 @@ div.bg-emerald-100 {
     color: #a7f3d0 !important;
 }
 
-/* 9. Data Tables (My Parcels, Admin Summary, Rider Queue) */
 table {
     width: 100% !important;
     border-collapse: separate !important;
