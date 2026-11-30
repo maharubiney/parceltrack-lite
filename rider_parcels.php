@@ -5,9 +5,11 @@ $user = require_role('rider');
 
 // The rider id comes from the verified session, never from the URL (P1 / least privilege)
 $s = $pdo->prepare(
-    'SELECT parcel_id, tracking_no, recipient_name, recipient_phone, recipient_address, current_status
-       FROM parcels WHERE assigned_rider_id = :rid
-      ORDER BY parcel_id DESC LIMIT 200'
+    'SELECT p.parcel_id, p.tracking_no, p.recipient_name, p.recipient_phone, p.recipient_address, p.current_status,
+            d.weight_kg
+       FROM parcels p LEFT JOIN m2_parcel_details d ON d.parcel_id = p.parcel_id
+      WHERE p.assigned_rider_id = :rid
+      ORDER BY p.parcel_id DESC LIMIT 200'
 );
 $s->execute(['rid' => (int)$user['user_id']]);
 $all = $s->fetchAll();
@@ -25,6 +27,7 @@ function parcel_cards(array $rows): void
             </div>
             <div class="mt-2 text-sm text-slate-700"><?= e($p['recipient_name']) ?> &middot; <?= e($p['recipient_phone']) ?></div>
             <div class="text-sm text-slate-600"><?= e($p['recipient_address']) ?></div>
+            <?php if ($p['weight_kg'] !== null): ?><div class="text-xs text-slate-500 mt-1"><?= e((string)$p['weight_kg']) ?> kg</div><?php endif; ?>
         </a>
     <?php endforeach;
 }
