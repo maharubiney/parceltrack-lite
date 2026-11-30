@@ -6,6 +6,8 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit;
 }
+
+$role = strtolower((string)($_SESSION['role'] ?? ''));
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,10 +24,20 @@ if (!isset($_SESSION['user_id'])) {
         <p class="text-slate-600 mb-6">User: <strong><?= htmlspecialchars($_SESSION['full_name'], ENT_QUOTES, 'UTF-8'); ?></strong> | Role: <span class="uppercase text-blue-600 font-bold"><?= htmlspecialchars($_SESSION['role'], ENT_QUOTES, 'UTF-8'); ?></span></p>
         
         <div class="space-y-3">
-            <a href="change_password.php" class="block p-3 bg-slate-50 border rounded font-medium text-slate-700">Change Password</a>
-            <?php if ($_SESSION['role'] === 'admin'): ?>
+            <?php if ($role === 'admin'): ?>
+                <a href="admin_dashboard.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">Admin: Parcel Operations Overview</a>
+                <a href="assign_parcel.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">Admin: Assign Parcels to Riders</a>
                 <a href="create_rider.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">Admin: Create Rider Account</a>
+                <a href="anonymise_parcels.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">Admin: Anonymise Old Parcel Data</a>
+            <?php elseif ($role === 'seller'): ?>
+                <a href="register_parcel.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">Register Parcel</a>
+                <a href="seller_parcels.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">My Parcels</a>
+            <?php elseif ($role === 'rider'): ?>
+                <a href="rider_parcels.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">My Assigned Deliveries</a>
             <?php endif; ?>
+
+            <a href="track.php" class="block p-3 bg-slate-50 border rounded font-medium text-slate-700">Track a Parcel</a>
+            <a href="change_password.php" class="block p-3 bg-slate-50 border rounded font-medium text-slate-700">Change Password</a>
             <a href="logout.php" class="block p-3 bg-red-50 border border-red-200 rounded font-medium text-red-600">Logout</a>
         </div>
     </div>
