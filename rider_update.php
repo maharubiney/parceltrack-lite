@@ -7,8 +7,10 @@ $uid  = (int)$user['user_id'];
 /** Loads a parcel ONLY if it is assigned to this rider (server-side ownership check). */
 function load_parcel(PDO $pdo, int $pid, int $rid, bool $lock = false): ?array
 {
-    $sql = 'SELECT parcel_id, tracking_no, recipient_name, recipient_phone, recipient_address, current_status
-              FROM parcels WHERE parcel_id = :p AND assigned_rider_id = :r LIMIT 1' . ($lock ? ' FOR UPDATE' : '');
+    $sql = 'SELECT p.parcel_id, p.tracking_no, p.recipient_name, p.recipient_phone, p.recipient_address, p.current_status,
+                   d.weight_kg
+              FROM parcels p LEFT JOIN m2_parcel_details d ON d.parcel_id = p.parcel_id
+             WHERE p.parcel_id = :p AND p.assigned_rider_id = :r LIMIT 1' . ($lock ? ' FOR UPDATE' : '');
     $s = $pdo->prepare($sql);
     $s->execute(['p' => $pid, 'r' => $rid]);
     return $s->fetch() ?: null;
@@ -93,7 +95,8 @@ page_start('Update Parcel');
         <?= status_badge($parcel['current_status']) ?>
     </div>
     <p class="mt-3 text-sm"><strong><?= e($parcel['recipient_name']) ?></strong> &middot; <?= e($parcel['recipient_phone']) ?></p>
-    <p class="text-sm text-slate-600 mb-4"><?= e($parcel['recipient_address']) ?></p>
+    <p class="text-sm text-slate-600"><?= e($parcel['recipient_address']) ?></p>
+    <p class="text-xs text-slate-500 mt-1 mb-4"><?= $parcel['weight_kg'] !== null ? 'Weight: ' . e((string)$parcel['weight_kg']) . ' kg' : '' ?></p>
 
     <?php if ($error): ?><div class="bg-red-100 text-red-700 p-3 rounded mb-4 text-sm font-medium"><?= e($error) ?></div><?php endif; ?>
 
