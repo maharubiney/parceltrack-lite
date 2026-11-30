@@ -1,49 +1,153 @@
-
+/* ParcelTrack Lite / RapidExpress Upgraded Theme */
 body {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%) !important;
     min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
 }
 
+/* Main White Containers / Cards */
 div.bg-white {
-    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-radius: 18px !important;
     border: 1px solid #cbd5e1 !important;
-    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25) !important;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3) !important;
 }
 
+/* Headings */
 h1, h2 {
     color: #0f172a !important;
     letter-spacing: -0.02em;
 }
 
-button[type="submit"],
-a.bg-blue-600 {
-    background-color: #2563eb !important;
-    border-radius: 10px !important;
-    font-weight: 600 !important;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-button[type="submit"]:hover,
-a.bg-blue-600:hover {
-    background-color: #1d4ed8 !important;
-    transform: translateY(-1px);
-}
-
+/* Text Boxes, Selects & Textareas */
 input[type="text"],
 input[type="email"],
 input[type="password"],
 input[type="number"],
+input[type="tel"],
 select,
 textarea {
-    border: 1px solid #94a3b8 !important;
+    background-color: #f8fafc !important;
+    border: 1.5px solid #cbd5e1 !important;
     border-radius: 10px !important;
-    padding: 10px 12px !important;
+    padding: 11px 14px !important;
+    color: #0f172a !important;
+    transition: all 0.2s ease !important;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #60a5fa !important;
+    background-color: #ffffff !important;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     outline: none !important;
+    background-color: #ffffff !important;
     border-color: #2563eb !important;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18) !important;
+}
+
+/* Primary Submit Buttons (Sign In, Register, Submit) */
+button[type="submit"],
+a.bg-blue-600 {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 11px 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+    transition: all 0.2s ease !important;
+}
+
+button[type="submit"]:hover,
+a.bg-blue-600:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45) !important;
+}
+
+/* Dashboard Action Buttons (Blue, Slate, Emerald, Amber Cards/Links) */
+a.bg-blue-50,
+a.bg-slate-50,
+a.bg-emerald-50,
+a.bg-amber-50 {
+    border-radius: 12px !important;
+    border-width: 1.5px !important;
+    padding: 12px 16px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+}
+
+a.bg-blue-50 {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+    border-color: #93c5fd !important;
+    color: #1e40af !important;
+}
+
+a.bg-blue-50:hover {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%) !important;
+    transform: translateX(4px) !important;
+}
+
+a.bg-slate-50 {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+    border-color: #cbd5e1 !important;
+    color: #1e293b !important;
+}
+
+a.bg-slate-50:hover {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+    transform: translateX(4px) !important;
+}
+
+/* Logout Button */
+a.bg-red-50,
+a.bg-red-600 {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important;
+    border: 1.5px solid #fca5a5 !important;
+    color: #b91c1c !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+}
+
+a.bg-red-50:hover,
+a.bg-red-600:hover {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Data Tables (My Parcels, Admin Summary, Rider Queue) */
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+th {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.05em !important;
+    padding: 12px 14px !important;
+}
+
+td {
+    padding: 11px 14px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+tr:hover td {
+    background-color: #f1f5f9 !important;
 }
