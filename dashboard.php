@@ -11,8 +11,10 @@ if (!isset($_SESSION['user_id'])) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | ParcelTrack Lite</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="bg-slate-100 min-h-screen p-8">
     <div class="max-w-xl mx-auto bg-white p-6 rounded shadow">
