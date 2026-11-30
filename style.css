@@ -1,25 +1,47 @@
-/* ParcelTrack Lite / RapidExpress Upgraded Theme */
 body {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%) !important;
+    background:
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(217, 70, 239, 0.18) 0%, transparent 50%),
+        linear-gradient(135deg, #060d1f 0%, #0d1f42 50%, #081229 100%) !important;
     min-height: 100vh;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+    color: #f8fafc !important;
 }
 
-/* Main White Containers / Cards */
+/* 2. Frosted Glass Main Container (Overrides bg-white) */
 div.bg-white {
-    background: rgba(255, 255, 255, 0.98) !important;
-    border-radius: 18px !important;
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    border-radius: 22px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(56, 189, 248, 0.22),
+        inset 0 0 18px rgba(255, 255, 255, 0.08) !important;
+    color: #f8fafc !important;
 }
 
-/* Headings */
-h1, h2 {
-    color: #0f172a !important;
-    letter-spacing: -0.02em;
+/* 3. Headings & Text Inside the Glass Card */
+div.bg-white h1,
+div.bg-white h2 {
+    color: #ffffff !important;
+    text-align: center !important;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
-/* Text Boxes, Selects & Textareas */
+div.bg-white p,
+div.bg-white label,
+div.bg-white span {
+    color: #e2e8f0 !important;
+}
+
+div.bg-white a {
+    color: #7dd3fc !important;
+}
+
+/* 4. Frosted Glass Text Boxes, Selects & Textareas */
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -27,127 +49,146 @@ input[type="number"],
 input[type="tel"],
 select,
 textarea {
-    background-color: #f8fafc !important;
-    border: 1.5px solid #cbd5e1 !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
     border-radius: 10px !important;
     padding: 11px 14px !important;
-    color: #0f172a !important;
+    color: #ffffff !important;
+    box-sizing: border-box !important;
     transition: all 0.2s ease !important;
 }
 
-input:hover,
-select:hover,
-textarea:hover {
-    border-color: #60a5fa !important;
-    background-color: #ffffff !important;
+input::placeholder,
+textarea::placeholder {
+    color: rgba(226, 232, 240, 0.65) !important;
+}
+
+select option {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     outline: none !important;
-    background-color: #ffffff !important;
-    border-color: #2563eb !important;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18) !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3) !important;
 }
 
-/* Primary Submit Buttons (Sign In, Register, Submit) */
+/* 5. Teal -> Cyan -> Magenta Gradient Submit Button (Sign In / Submit) */
 button[type="submit"],
 a.bg-blue-600 {
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    background: linear-gradient(90deg, #065f66 0%, #0ea5e9 55%, #d946ef 100%) !important;
     color: #ffffff !important;
-    border: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
     border-radius: 10px !important;
     padding: 11px 18px !important;
     font-weight: 600 !important;
-    letter-spacing: 0.01em;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
-    transition: all 0.2s ease !important;
+    letter-spacing: 0.02em;
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35), 0 0 18px rgba(217, 70, 239, 0.25) !important;
+    transition: all 0.25s ease !important;
 }
 
 button[type="submit"]:hover,
 a.bg-blue-600:hover {
-    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    filter: brightness(1.12) !important;
     transform: translateY(-1.5px) !important;
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45) !important;
+    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5), 0 0 22px rgba(217, 70, 239, 0.4) !important;
 }
 
-/* Dashboard Action Buttons (Blue, Slate, Emerald, Amber Cards/Links) */
-a.bg-blue-50,
-a.bg-slate-50,
-a.bg-emerald-50,
-a.bg-amber-50 {
-    border-radius: 12px !important;
-    border-width: 1.5px !important;
-    padding: 12px 16px !important;
-    font-weight: 600 !important;
-    transition: all 0.2s ease !important;
-}
-
-a.bg-blue-50 {
-    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
-    border-color: #93c5fd !important;
-    color: #1e40af !important;
-}
-
-a.bg-blue-50:hover {
-    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%) !important;
-    transform: translateX(4px) !important;
-}
-
-a.bg-slate-50 {
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
-    border-color: #cbd5e1 !important;
-    color: #1e293b !important;
-}
-
-a.bg-slate-50:hover {
-    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
-    transform: translateX(4px) !important;
-}
-
-/* Logout Button */
-a.bg-red-50,
-a.bg-red-600 {
-    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important;
-    border: 1.5px solid #fca5a5 !important;
-    color: #b91c1c !important;
-    border-radius: 12px !important;
-    font-weight: 600 !important;
-    transition: all 0.2s ease !important;
-}
-
-a.bg-red-50:hover,
-a.bg-red-600:hover {
-    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+/* 6. Dashboard Frosted Crystal Action Buttons (All Links Except Logout) */
+div.bg-white a:not([href="logout.php"]):not([href="register.php"]) {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(255, 255, 255, 0.38) !important;
     color: #ffffff !important;
+    border-radius: 12px !important;
+    padding: 13px 16px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+    transition: all 0.2s ease !important;
+}
+
+div.bg-white a:not([href="logout.php"]):not([href="register.php"]):hover {
+    background: rgba(56, 189, 248, 0.22) !important;
+    border-color: #7dd3fc !important;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.35) !important;
     transform: translateY(-1px) !important;
 }
 
-/* Data Tables (My Parcels, Admin Summary, Rider Queue) */
+/* 7. Crystal Red Frosted Logout Button (Matches Glass Style) */
+div.bg-white a[href="logout.php"] {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.28) 0%, rgba(185, 28, 28, 0.35) 100%) !important;
+    border: 1px solid rgba(252, 165, 165, 0.65) !important;
+    color: #fecaca !important;
+    border-radius: 12px !important;
+    padding: 13px 16px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 4px 15px rgba(239, 68, 68, 0.25) !important;
+    transition: all 0.2s ease !important;
+}
+
+div.bg-white a[href="logout.php"]:hover {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.65) 0%, rgba(220, 38, 38, 0.75) 100%) !important;
+    border-color: #fca5a5 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.55) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* 8. Error / Success Alert Banners on Glass */
+div.bg-red-100 {
+    background: rgba(239, 68, 68, 0.22) !important;
+    border: 1px solid rgba(252, 165, 165, 0.5) !important;
+    color: #fecaca !important;
+}
+
+div.bg-green-100,
+div.bg-emerald-100 {
+    background: rgba(16, 185, 129, 0.22) !important;
+    border: 1px solid rgba(110, 231, 183, 0.5) !important;
+    color: #a7f3d0 !important;
+}
+
+/* 9. Data Tables (My Parcels, Admin Summary, Rider Queue) */
 table {
+    width: 100% !important;
     border-collapse: separate !important;
     border-spacing: 0 !important;
     border-radius: 12px !important;
     overflow: hidden !important;
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    background: rgba(15, 23, 42, 0.45) !important;
 }
 
 th {
-    background-color: #0f172a !important;
-    color: #ffffff !important;
+    background: rgba(15, 23, 42, 0.85) !important;
+    color: #7dd3fc !important;
     font-weight: 600 !important;
     text-transform: uppercase !important;
     font-size: 0.75rem !important;
     letter-spacing: 0.05em !important;
     padding: 12px 14px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 
 td {
+    color: #f1f5f9 !important;
     padding: 11px 14px !important;
-    border-bottom: 1px solid #e2e8f0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 tr:hover td {
-    background-color: #f1f5f9 !important;
+    background: rgba(56, 189, 248, 0.12) !important;
 }
