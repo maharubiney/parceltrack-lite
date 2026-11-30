@@ -197,6 +197,8 @@ function admin_page_start(string $title): void
         'assign_parcel.php'   => 'Assign Parcels',
         'create_rider.php'    => 'Create Rider',
         'retention.php'       => 'Data Retention',
+        'anonymise_parcels.php' => 'Anonymise Old Data',
+        'track.php'           => 'Track a Parcel',
     ];
     $nav = '';
     foreach ($menu as $file => $label) {
@@ -213,7 +215,7 @@ function admin_page_start(string $title): void
        . '<aside class="admin-side">'
        .   '<div class="admin-brand">RapidExpress<span>ADMIN PANEL</span></div>'
        .   '<nav>' . $nav . '</nav>'
-       .   '<nav class="admin-side-foot"><a href="dashboard.php">Account menu</a><a href="logout.php">Logout</a></nav>'
+       .   '<nav class="admin-side-foot"><a href="change_password.php">Change Password</a><a href="logout.php">Logout</a></nav>'
        . '</aside>'
        . '<div class="admin-body">'
        . '<header class="admin-top">'
