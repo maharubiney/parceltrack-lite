@@ -24,6 +24,14 @@ if (!isset($_SESSION['user_id'])) {
             <?php if ($_SESSION['role'] === 'admin'): ?>
                 <a href="create_rider.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">Admin: Create Rider Account</a>
             <?php endif; ?>
+            <?php if ($_SESSION['role'] === 'seller'): ?>
+                <a href="register_parcel.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">Register Parcel</a>
+                <a href="seller_parcels.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">My Parcels</a>
+            <?php endif; ?>
+            <?php if ($_SESSION['role'] === 'admin'): ?>
+                <a href="anonymise_parcels.php" class="block p-3 bg-blue-50 border border-blue-200 rounded font-medium text-blue-700">Admin: Anonymise Old Parcel Data</a>
+            <?php endif; ?>
+            <a href="track.php" class="block p-3 bg-slate-50 border rounded font-medium text-slate-700">Track a Parcel</a>
             <a href="logout.php" class="block p-3 bg-red-50 border border-red-200 rounded font-medium text-red-600">Logout</a>
         </div>
     </div>
