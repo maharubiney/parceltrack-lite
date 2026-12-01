@@ -73,15 +73,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?>
             </div>
         <?php endif; ?>
-        <form method="POST" action="login.php" class="space-y-4">
+        <form method="POST" action="login.php" autocomplete="off" class="space-y-4">
             <div>
                 <label class="block text-sm font-medium text-slate-700">Email Address</label>
-                <input type="email" name="email" required class="w-full mt-1 p-2 border rounded">
+                <input type="email" name="email" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" required class="w-full mt-1 p-2 border rounded">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700">Password</label>
                 <div class="relative mt-1">
-                    <input type="password" id="login_password" name="password" required class="w-full p-2 border rounded password-field">
+                    <input type="password" id="login_password" name="password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" required class="w-full p-2 border rounded password-field">
                     <button type="button" onclick="togglePassword('login_password', 'eye_open', 'eye_closed')" aria-label="Toggle password visibility" class="toggle-eye-btn absolute inset-y-0 right-3 flex items-center">
                         <svg id="eye_open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
