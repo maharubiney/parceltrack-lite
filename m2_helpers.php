@@ -146,6 +146,7 @@ function m2_page_start(string $title): void
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= m2_e($title) ?> | ParcelTrack Lite</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body class="bg-slate-100 min-h-screen p-4 md:p-8">
     <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
