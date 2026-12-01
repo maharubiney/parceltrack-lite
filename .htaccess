@@ -1,0 +1,9 @@
+# Put this at the ROOT of the project (next to db.php). Apache 2.4.
+Options -Indexes
+# Block hidden files (.env, .git...) and non-page files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|md|log|env|example|txt)$">
+    Require all denied
+</FilesMatch>

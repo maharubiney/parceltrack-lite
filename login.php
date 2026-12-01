@@ -57,11 +57,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="en">
+    
 <head>
     <meta charset="UTF-8">
-    <title>ParcelTrack Lite | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParcelTrack Lite | RapidExpress</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
+    
 <body class="bg-slate-100 flex items-center justify-center min-h-screen">
     <div class="bg-white p-8 rounded shadow-md w-full max-w-md">
         <h2 class="text-2xl font-bold mb-4 text-center text-slate-800">RapidExpress Login</h2>

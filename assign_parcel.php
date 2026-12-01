@@ -19,11 +19,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // Lock the parcel; only Registered or Assigned parcels can be (re)assigned
-        $p = $pdo->prepare('SELECT current_status FROM parcels WHERE parcel_id = :id FOR UPDATE');
+        $p = $pdo->prepare('SELECT current_status, assigned_rider_id FROM parcels WHERE parcel_id = :id FOR UPDATE');
         $p->execute(['id' => $parcelId]);
         $row = $p->fetch();
         if (!$row || !in_array($row['current_status'], ['Registered', 'Assigned'], true)) {
             throw new UserError('This parcel cannot be assigned in its current status.');
+        }
+        // Avoids a duplicate "Assigned" line on the public tracking page
+        if ($row['current_status'] === 'Assigned' && (int)$row['assigned_rider_id'] === $riderId) {
+            throw new UserError('This parcel is already assigned to that rider.');
         }
 
         $u = $pdo->prepare("UPDATE parcels SET assigned_rider_id = :r, current_status = 'Assigned' WHERE parcel_id = :p");
@@ -55,8 +59,11 @@ $page    = min($page, $pages);
 
 $q = $pdo->prepare(
     "SELECT p.parcel_id, p.tracking_no, p.recipient_name, p.recipient_address, p.current_status,
-            p.assigned_rider_id, u.full_name AS rider_name
-       FROM parcels p LEFT JOIN users u ON u.user_id = p.assigned_rider_id
+            p.assigned_rider_id, u.full_name AS rider_name, d.weight_kg, s.full_name AS seller_name
+       FROM parcels p
+       LEFT JOIN users u             ON u.user_id   = p.assigned_rider_id
+       LEFT JOIN m2_parcel_details d ON d.parcel_id = p.parcel_id
+       LEFT JOIN users s             ON s.user_id   = d.seller_id
       WHERE p.current_status IN ('Registered','Assigned')
       ORDER BY p.parcel_id DESC LIMIT :lim OFFSET :off"
 );
@@ -70,21 +77,23 @@ $riders = $pdo->query("SELECT user_id, full_name FROM users WHERE role = 'rider'
 page_start('Assign Parcels');
 flash_show();
 ?>
-<h1 class="text-2xl font-bold text-slate-800 mb-4">Assign Parcels to Riders</h1>
+<p class="text-slate-600 mb-4">Parcels registered by sellers that are waiting for a rider, or not yet picked up.</p>
 <?php if (!$riders): ?>
     <div class="bg-amber-100 text-amber-800 p-3 rounded mb-4 text-sm">No active riders yet. <a class="underline" href="create_rider.php">Create a rider account</a> first.</div>
 <?php endif; ?>
 <div class="bg-white rounded shadow overflow-x-auto">
 <table class="w-full text-sm">
     <thead class="bg-slate-50 text-left text-slate-600"><tr>
-        <th class="p-2">Tracking no.</th><th class="p-2">Recipient</th><th class="p-2">Address</th>
+        <th class="p-2">Tracking no.</th><th class="p-2">Seller</th><th class="p-2">Recipient</th><th class="p-2">Address</th><th class="p-2">Weight</th>
         <th class="p-2">Status</th><th class="p-2">Current rider</th><th class="p-2">Assign to</th></tr></thead>
     <tbody>
     <?php foreach ($parcels as $p): ?>
         <tr class="border-t align-top">
             <td class="p-2 font-mono"><?= e($p['tracking_no']) ?></td>
+            <td class="p-2"><?= e($p['seller_name'] ?? '—') ?></td>
             <td class="p-2"><?= e($p['recipient_name']) ?></td>
             <td class="p-2"><?= e($p['recipient_address']) ?></td>
+            <td class="p-2 whitespace-nowrap"><?= $p['weight_kg'] !== null ? e((string)$p['weight_kg']) . ' kg' : '—' ?></td>
             <td class="p-2"><?= status_badge($p['current_status']) ?></td>
             <td class="p-2"><?= e($p['rider_name'] ?? '—') ?></td>
             <td class="p-2">
@@ -103,7 +112,7 @@ flash_show();
             </td>
         </tr>
     <?php endforeach; ?>
-    <?php if (!$parcels): ?><tr><td colspan="6" class="p-3 text-slate-500">No parcels waiting for assignment.</td></tr><?php endif; ?>
+    <?php if (!$parcels): ?><tr><td colspan="8" class="p-3 text-slate-500">No parcels waiting for assignment.</td></tr><?php endif; ?>
     </tbody>
 </table>
 </div>
