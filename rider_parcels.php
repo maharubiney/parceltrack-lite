@@ -17,30 +17,55 @@ $all = $s->fetchAll();
 $active = array_filter($all, fn($p) => !in_array($p['current_status'], FINAL_STATUSES, true));
 $done   = array_filter($all, fn($p) => in_array($p['current_status'], FINAL_STATUSES, true));
 
+// Totals for the summary cards (counted in the database, so the list limit does not affect them)
+$counts = array_fill_keys(PARCEL_STATUSES, 0);
+$c = $pdo->prepare('SELECT current_status, COUNT(*) AS c FROM parcels WHERE assigned_rider_id = :rid GROUP BY current_status');
+$c->execute(['rid' => (int)$user['user_id']]);
+foreach ($c as $r) {
+    $counts[$r['current_status']] = (int)$r['c'];
+}
+$cards = [   // label => [status, CSS class for the coloured top border]
+    'To pick up'       => ['Assigned', 'assigned'],
+    'Out for delivery' => ['Out for Delivery', 'out'],
+    'Failed, retry'    => ['Failed', 'failed'],
+    'Delivered'        => ['Delivered', 'delivered'],
+];
+
 function parcel_cards(array $rows): void
 {
+    echo '<div class="parcel-grid">';
     foreach ($rows as $p): ?>
-        <a href="rider_update.php?id=<?= (int)$p['parcel_id'] ?>" class="block bg-white rounded shadow p-4 mb-3 hover:bg-slate-50">
-            <div class="flex justify-between items-start">
-                <span class="font-mono font-semibold"><?= e($p['tracking_no']) ?></span>
+        <a href="rider_update.php?id=<?= (int)$p['parcel_id'] ?>" class="parcel-card">
+            <span class="parcel-head">
+                <span class="mono"><?= e($p['tracking_no']) ?></span>
                 <?= status_badge($p['current_status']) ?>
-            </div>
-            <div class="mt-2 text-sm text-slate-700"><?= e($p['recipient_name']) ?> &middot; <?= e($p['recipient_phone']) ?></div>
-            <div class="text-sm text-slate-600"><?= e($p['recipient_address']) ?></div>
-            <?php if ($p['weight_kg'] !== null): ?><div class="text-xs text-slate-500 mt-1"><?= e((string)$p['weight_kg']) ?> kg</div><?php endif; ?>
+            </span>
+            <strong><?= e($p['recipient_name']) ?></strong>
+            <span><?= e($p['recipient_address']) ?></span>
+            <span class="muted"><?= e($p['recipient_phone']) ?><?= $p['weight_kg'] !== null ? ' &middot; ' . e((string)$p['weight_kg']) . ' kg' : '' ?></span>
+            <span class="parcel-action"><?= in_array($p['current_status'], FINAL_STATUSES, true) ? 'View details' : 'Update status' ?></span>
         </a>
     <?php endforeach;
+    echo '</div>';
 }
 
 page_start('My Parcels');
 flash_show();
 ?>
-<h1 class="text-2xl font-bold text-slate-800 mb-4">My Assigned Parcels</h1>
+<section class="stats four" aria-label="My parcel totals">
+    <?php foreach ($cards as $label => [$status, $tone]): ?>
+    <div class="stat <?= $tone ?>">
+        <span class="stat-label"><?= e($label) ?></span>
+        <span class="stat-value"><?= (int)$counts[$status] ?></span>
+    </div>
+    <?php endforeach; ?>
+</section>
 
-<h2 class="font-semibold text-slate-700 mb-2">To deliver (<?= count($active) ?>)</h2>
+<h2 class="section-title">To deliver (<?= count($active) ?>)</h2>
 <?php parcel_cards($active); ?>
-<?php if (!$active): ?><p class="text-slate-500 text-sm mb-4">Nothing assigned to you right now.</p><?php endif; ?>
+<?php if (!$active): ?><p class="muted">Nothing assigned to you right now.</p><?php endif; ?>
 
-<h2 class="font-semibold text-slate-700 mt-6 mb-2">Completed (<?= count($done) ?>)</h2>
+<h2 class="section-title">Completed (<?= count($done) ?>)</h2>
 <?php parcel_cards($done); ?>
+<?php if (!$done): ?><p class="muted">No deliveries completed yet.</p><?php endif; ?>
 <?php page_end();

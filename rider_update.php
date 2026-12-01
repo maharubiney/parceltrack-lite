@@ -16,6 +16,12 @@ function load_parcel(PDO $pdo, int $pid, int $rid, bool $lock = false): ?array
     return $s->fetch() ?: null;
 }
 
+/** Statuses the rider may choose next. An anonymised parcel (no phone) can no longer be delivered. */
+function allowed_next(array $p): array
+{
+    return $p['recipient_phone'] === '' ? [] : (STATUS_FLOW[$p['current_status']] ?? []);
+}
+
 $pid    = (int)($_POST['parcel_id'] ?? $_GET['id'] ?? 0);
 $parcel = $pid > 0 ? load_parcel($pdo, $pid, $uid) : null;
 
@@ -45,11 +51,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$p) {
                 throw new UserError('Parcel not found.');
             }
-            $allowed = STATUS_FLOW[$p['current_status']] ?? [];
+            $allowed = allowed_next($p);
             if (!in_array($new, $allowed, true)) {
                 throw new UserError('That status change is not allowed for this parcel.');
             }
-            if (in_array($new, FINAL_STATUSES, true)) {   // proof photo is mandatory for Delivered / Failed
+            // Photo is mandatory for Delivered and optional for Failed. Any photo sent is fully checked.
+            $hasFile = ($_FILES['photo']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+            if ($new === 'Delivered' || ($new === 'Failed' && $hasFile)) {
                 $saved = save_proof($_FILES['photo'] ?? ['error' => UPLOAD_ERR_NO_FILE]);
             }
             $u = $pdo->prepare('UPDATE parcels SET current_status = :s
@@ -81,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$allowedNext = STATUS_FLOW[$parcel['current_status']] ?? [];
+$allowedNext = allowed_next($parcel);
 $hist = $pdo->prepare('SELECT history_id, status, changed_at, photo_file FROM status_history WHERE parcel_id = :p ORDER BY history_id');
 $hist->execute(['p' => $pid]);
 $history = $hist->fetchAll();
@@ -100,6 +108,10 @@ page_start('Update Parcel');
 
     <?php if ($error): ?><div class="bg-red-100 text-red-700 p-3 rounded mb-4 text-sm font-medium"><?= e($error) ?></div><?php endif; ?>
 
+    <?php if ($allowedNext && $parcel['current_status'] === 'Failed'): ?>
+        <p class="text-sm text-slate-600 mb-3">The last delivery attempt failed. Choose Out for Delivery to try again.</p>
+    <?php endif; ?>
+
     <?php if ($allowedNext): ?>
     <form method="POST" action="rider_update.php?id=<?= (int)$parcel['parcel_id'] ?>" enctype="multipart/form-data" class="space-y-4">
         <?= csrf_field() ?>
@@ -111,9 +123,9 @@ page_start('Update Parcel');
                 <label class="block"><input type="radio" name="new_status" value="<?= e($st) ?>" required <?= $i === 0 ? 'checked' : '' ?>> <?= e($st) ?></label>
             <?php endforeach; ?>
         </fieldset>
-        <?php if (array_intersect($allowedNext, FINAL_STATUSES)): ?>
+        <?php if (in_array('Delivered', $allowedNext, true)): ?>
         <div>
-            <label class="block text-sm font-medium text-slate-700">Proof photo (JPG or PNG, max 2 MB). Required for Delivered / Failed</label>
+            <label class="block text-sm font-medium text-slate-700">Proof photo (JPG or PNG, max 2 MB). Required for Delivered, optional for Failed</label>
             <input type="file" name="photo" accept="image/jpeg,image/png" class="mt-1 block w-full text-sm">
         </div>
         <?php endif; ?>
@@ -127,8 +139,37 @@ page_start('Update Parcel');
     <ul class="text-sm space-y-1">
     <?php foreach ($history as $h): ?>
         <li><?= status_badge($h['status']) ?> <span class="text-slate-500"><?= e($h['changed_at']) ?></span>
-            <?php if ($h['photo_file']): ?> &middot; <a class="text-blue-600 underline" target="_blank" href="view_proof.php?h=<?= (int)$h['history_id'] ?>">View photo</a><?php endif; ?></li>
+            <?php if ($h['photo_file']): ?> &middot; <a class="text-blue-600 underline view-photo" target="_blank" href="view_proof.php?h=<?= (int)$h['history_id'] ?>">View photo</a><?php endif; ?></li>
     <?php endforeach; ?>
     </ul>
 </div>
+
+<!-- Proof photo pop-up. The image still comes from view_proof.php, so the permission check applies. -->
+<dialog id="photo-popup" class="photo-popup" aria-label="Proof of delivery photo">
+    <form method="dialog"><button class="photo-close">Close</button></form>
+    <img alt="Proof of delivery photo">
+</dialog>
+<style>
+    .photo-popup { margin: auto; padding: 12px; border: 0; border-radius: 14px; max-width: min(92vw, 640px); }
+    .photo-popup::backdrop { background: rgba(6, 13, 31, .75); }
+    .photo-popup img { display: block; max-width: 100%; max-height: 75vh; margin: 0 auto; }
+    .photo-close { display: block; margin: 0 0 10px auto; padding: 6px 14px; border-radius: 8px;
+                   background: #0369a1; color: #fff; font-size: 14px; font-weight: 600; }
+</style>
+<script>
+(function () {
+    var box = document.getElementById('photo-popup');
+    if (!box.showModal) { return; }   // very old browser: the link opens the photo in a new tab
+    document.querySelectorAll('a.view-photo').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+            box.querySelector('img').src = link.href;
+            box.showModal();
+        });
+    });
+    box.addEventListener('click', function (event) {   // clicking the dark background closes it
+        if (event.target === box) { box.close(); }
+    });
+})();
+</script>
 <?php page_end();

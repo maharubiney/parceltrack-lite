@@ -5,9 +5,10 @@ $user = require_role('admin');
 require_once __DIR__ . '/m2_helpers.php';   // M2_ANONYMISED: same marker values as anonymise_parcels.php
 
 // Policy P3: recipient data is anonymised and proof photos deleted 12 months after delivery.
+// The age is counted from the LAST status change, because a failed parcel can be tried again.
 $dueWhere = "current_status IN ('Delivered','Failed')
     AND parcel_id IN (SELECT parcel_id FROM status_history
-                       WHERE status IN ('Delivered','Failed') AND changed_at <= :cutoff)
+                       GROUP BY parcel_id HAVING MAX(changed_at) <= :cutoff)
     AND (recipient_name <> :m1 OR recipient_phone <> '' OR recipient_address <> :m2)";
 $dueParams = [
     'cutoff' => (new DateTimeImmutable('-12 months'))->format('Y-m-d H:i:s'),

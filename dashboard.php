@@ -7,8 +7,10 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-if (($_SESSION['role'] ?? '') === 'admin') {
-    header("Location: admin_dashboard.php");
+// Admins and riders skip this menu: their features are in the sidebar of their own panel
+$home = ['admin' => 'admin_dashboard.php', 'rider' => 'rider_parcels.php'];
+if (isset($home[$_SESSION['role'] ?? ''])) {
+    header("Location: " . $home[$_SESSION['role']]);
     exit;
 }
 ?>

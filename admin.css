@@ -113,3 +113,28 @@ body.admin { margin: 0; display: flex; min-height: 100vh; background: #fff; colo
     .admin-who { display: none; }
     .stats { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Rider pages */
+.stats.four { grid-template-columns: repeat(4, 1fr); }
+.section-title { margin: 20px 0 10px; font-size: 15px; font-weight: 600; }
+.parcel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.parcel-card { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid #dbe4f0; border-radius: 14px;
+               background: #fff; color: #0d1f42; text-decoration: none; font-size: 13px; overflow-wrap: anywhere;
+               box-shadow: 0 4px 14px rgba(13, 31, 66, .07); }
+.parcel-card:hover { border-color: #0369a1; }
+.parcel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; font-weight: 700; }
+.parcel-action { margin-top: auto; padding: 9px; border-radius: 10px; background: #0369a1; color: #fff; text-align: center; font-weight: 600; }
+.admin-main fieldset label { display: block; margin-bottom: 8px; padding: 10px 12px; border: 1px solid #dbe4f0; border-radius: 10px; }
+
+@media (max-width: 900px) {
+    .stats.four { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Phones: compact top menu so the page content is visible straight away */
+@media (max-width: 720px) {
+    .admin-brand { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; }
+    .admin-brand span { margin-top: 0; }
+    .admin-side nav { padding: 6px 10px; }
+    .admin-side .admin-side-foot { justify-content: flex-end; }
+    .admin-main { padding-top: 16px; }
+}

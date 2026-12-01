@@ -15,8 +15,9 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/db.php';
 
 const PARCEL_STATUSES  = ['Registered', 'Assigned', 'Out for Delivery', 'Delivered', 'Failed'];
-const STATUS_FLOW      = ['Assigned' => ['Out for Delivery'], 'Out for Delivery' => ['Delivered', 'Failed']];
-const FINAL_STATUSES   = ['Delivered', 'Failed'];
+const STATUS_FLOW      = ['Assigned' => ['Out for Delivery'], 'Out for Delivery' => ['Delivered', 'Failed'],
+                          'Failed' => ['Out for Delivery']];   // a failed delivery can be tried again
+const FINAL_STATUSES   = ['Delivered'];              // no further updates
 const MAX_PROOF_BYTES  = 2097152;   // 2 MB
 const MAX_PROOF_PIXELS = 25000000;  // guards against decompression bombs
 
@@ -160,45 +161,28 @@ function status_badge(string $status): string
     return '<span class="px-2 py-0.5 rounded text-xs font-semibold ' . $cls . '">' . e($status) . '</span>';
 }
 
+/** Shared layout for the admin and rider pages: sidebar and header clearly marked with the role. */
 function page_start(string $title): void
 {
     header('Cache-Control: no-store');            // these pages can show personal data
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');
 
-    if (($_SESSION['role'] ?? '') === 'admin') {
-        admin_page_start($title);
-        return;
-    }
-
-    $role = (string)($_SESSION['role'] ?? '');
-    $links = ['<a href="dashboard.php" class="hover:underline">Home</a>'];
-    if ($role === 'rider') {
-        $links[] = '<a href="rider_parcels.php" class="hover:underline">My Parcels</a>';
-    }
-    $links[] = '<a href="logout.php" class="hover:underline text-red-300">Logout</a>';
-    echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
-       . '<meta name="viewport" content="width=device-width, initial-scale=1">'
-       . '<title>' . e($title) . ' | ParcelTrack Lite</title>'
-       . '<script src="https://cdn.tailwindcss.com"></script></head>'
-       . '<body class="bg-slate-100 min-h-screen">'
-       . '<nav class="bg-slate-800 text-white px-4 py-3 flex flex-wrap gap-4 items-center text-sm">'
-       . '<span class="font-bold">RapidExpress</span>' . implode('', $links)
-       . '<span class="ml-auto text-slate-300">' . e((string)($_SESSION['full_name'] ?? '')) . ' (' . e($role) . ')</span></nav>'
-       . '<main class="max-w-5xl mx-auto p-4 md:p-6">';
-}
-
-/** Admin layout: sidebar and header clearly marked ADMIN. Only reached when the role is admin. */
-function admin_page_start(string $title): void
-{
+    $isAdmin = ($_SESSION['role'] ?? '') === 'admin';
+    $tag     = $isAdmin ? 'ADMIN' : 'RIDER';
     $current = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''));
-    $menu = [
-        'admin_dashboard.php' => 'Dashboard',
-        'assign_parcel.php'   => 'Assign Parcels',
-        'create_rider.php'    => 'Create Rider',
-        'retention.php'       => 'Data Retention',
-        'anonymise_parcels.php' => 'Anonymise Old Data',
-        'track.php'           => 'Track a Parcel',
+    if ($current === 'rider_update.php') {
+        $current = 'rider_parcels.php';           // keeps "My Parcels" highlighted
+    }
+    $menu = $isAdmin ? [
+        'admin_dashboard.php'   => 'Dashboard',
+        'assign_parcel.php'     => 'Assign Parcels',
+        'create_rider.php'      => 'Create Rider',
+        'retention.php'         => 'Data Retention',
+        'track.php'             => 'Track a Parcel',
+    ] : [
+        'rider_parcels.php'     => 'My Parcels',
+        'track.php'             => 'Track a Parcel',
     ];
     $nav = '';
     foreach ($menu as $file => $label) {
@@ -208,26 +192,27 @@ function admin_page_start(string $title): void
 
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
        . '<meta name="viewport" content="width=device-width, initial-scale=1">'
-       . '<title>[ADMIN] ' . e($title) . ' | ParcelTrack Lite</title>'
+       . '<title>[' . $tag . '] ' . e($title) . ' | ParcelTrack Lite</title>'
        . '<script src="https://cdn.tailwindcss.com"></script>'
-       . '<link rel="stylesheet" href="admin.css?v=1"></head>'
+       . '<link rel="stylesheet" href="admin.css?v=4"></head>'
        . '<body class="admin">'
        . '<aside class="admin-side">'
-       .   '<div class="admin-brand">RapidExpress<span>ADMIN PANEL</span></div>'
+       .   '<div class="admin-brand">RapidExpress<span>' . $tag . ' PANEL</span></div>'
        .   '<nav>' . $nav . '</nav>'
        .   '<nav class="admin-side-foot"><a href="change_password.php">Change Password</a><a href="logout.php">Logout</a></nav>'
        . '</aside>'
        . '<div class="admin-body">'
        . '<header class="admin-top">'
-       .   '<div><span class="admin-tag">ADMIN</span><h1>' . e($title) . '</h1></div>'
-       .   '<div class="admin-who">Signed in as <strong>' . e((string)($_SESSION['full_name'] ?? '')) . '</strong><br>Administrator</div>'
+       .   '<div><span class="admin-tag">' . $tag . '</span><h1>' . e($title) . '</h1></div>'
+       .   '<div class="admin-who">Signed in as <strong>' . e((string)($_SESSION['full_name'] ?? '')) . '</strong><br>'
+       .   ($isAdmin ? 'Administrator' : 'Delivery rider') . '</div>'
        . '</header>'
        . '<main class="admin-main">';
 }
 
 function page_end(): void
 {
-    echo ($_SESSION['role'] ?? '') === 'admin' ? '</main></div></body></html>' : '</main></body></html>';
+    echo '</main></div></body></html>';
 }
 
 /* ---------- proof-of-delivery photo storage (policy P3, rubric 2a) ---------- */

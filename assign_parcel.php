@@ -18,11 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new UserError('Please choose a valid, active rider.');
         }
 
-        // Lock the parcel; only Registered or Assigned parcels can be (re)assigned
-        $p = $pdo->prepare('SELECT current_status, assigned_rider_id FROM parcels WHERE parcel_id = :id FOR UPDATE');
+        // Lock the parcel; Registered, Assigned and Failed parcels can be (re)assigned
+        $p = $pdo->prepare('SELECT current_status, assigned_rider_id, recipient_phone FROM parcels WHERE parcel_id = :id FOR UPDATE');
         $p->execute(['id' => $parcelId]);
         $row = $p->fetch();
-        if (!$row || !in_array($row['current_status'], ['Registered', 'Assigned'], true)) {
+        if (!$row || $row['recipient_phone'] === '' || !in_array($row['current_status'], ['Registered', 'Assigned', 'Failed'], true)) {
             throw new UserError('This parcel cannot be assigned in its current status.');
         }
         // Avoids a duplicate "Assigned" line on the public tracking page
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $perPage = 25;
 $page    = max(1, (int)($_GET['page'] ?? 1));
-$total   = (int)$pdo->query("SELECT COUNT(*) FROM parcels WHERE current_status IN ('Registered','Assigned')")->fetchColumn();
+$total   = (int)$pdo->query("SELECT COUNT(*) FROM parcels WHERE current_status IN ('Registered','Assigned','Failed') AND recipient_phone <> ''")->fetchColumn();
 $pages   = max(1, (int)ceil($total / $perPage));
 $page    = min($page, $pages);
 
@@ -64,7 +64,7 @@ $q = $pdo->prepare(
        LEFT JOIN users u             ON u.user_id   = p.assigned_rider_id
        LEFT JOIN m2_parcel_details d ON d.parcel_id = p.parcel_id
        LEFT JOIN users s             ON s.user_id   = d.seller_id
-      WHERE p.current_status IN ('Registered','Assigned')
+      WHERE p.current_status IN ('Registered','Assigned','Failed') AND p.recipient_phone <> ''
       ORDER BY p.parcel_id DESC LIMIT :lim OFFSET :off"
 );
 $q->bindValue(':lim', $perPage, PDO::PARAM_INT);
@@ -77,7 +77,7 @@ $riders = $pdo->query("SELECT user_id, full_name FROM users WHERE role = 'rider'
 page_start('Assign Parcels');
 flash_show();
 ?>
-<p class="text-slate-600 mb-4">Parcels registered by sellers that are waiting for a rider, or not yet picked up.</p>
+<p class="text-slate-600 mb-4">Parcels registered by sellers that are waiting for a rider, not yet picked up, or failed and waiting for another attempt.</p>
 <?php if (!$riders): ?>
     <div class="bg-amber-100 text-amber-800 p-3 rounded mb-4 text-sm">No active riders yet. <a class="underline" href="create_rider.php">Create a rider account</a> first.</div>
 <?php endif; ?>
