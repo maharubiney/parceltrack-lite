@@ -117,6 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </tbody>
             </table>
         <?php endif; ?>
+        <p class="mt-4 text-center text-sm"><a href="dashboard.php" class="text-slate-600 underline">&larr; Back</a></p>
     </div>
 </body>
 </html>
