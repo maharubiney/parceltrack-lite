@@ -52,18 +52,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h2 class="text-xl font-bold mb-4 text-slate-800">Admin: Create Rider Account</h2>
         <?php if ($err): ?><div class="bg-red-100 text-red-700 p-3 rounded mb-4 text-sm font-medium"><?= htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
         <?php if ($msg): ?><div class="bg-green-100 text-green-700 p-3 rounded mb-4 text-sm font-medium"><?= htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
-        <form method="POST" action="create_rider.php" class="space-y-4">
+        <form method="POST" action="create_rider.php" autocomplete="off" class="space-y-4">
             <div>
                 <label class="block text-sm font-medium text-slate-700">Rider Full Name</label>
-                <input type="text" name="rider_name" required class="w-full mt-1 p-2 border rounded">
+                <input type="text" name="rider_name" autocomplete="off" required class="w-full mt-1 p-2 border rounded">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700">Rider Email</label>
-                <input type="email" name="email" required class="w-full mt-1 p-2 border rounded">
+                <input type="email" name="email" autocomplete="off" required class="w-full mt-1 p-2 border rounded">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700">Temporary Password (Min 10 characters)</label>
-                <input type="password" name="temp_password" minlength="10" required class="w-full mt-1 p-2 border rounded">
+                <input type="password" name="temp_password" minlength="10" autocomplete="new-password" required class="w-full mt-1 p-2 border rounded">
             </div>
             <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 font-semibold">
                 Create Rider
