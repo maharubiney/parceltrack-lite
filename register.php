@@ -47,19 +47,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h2 class="text-2xl font-bold mb-4 text-center text-slate-800">Seller Self-Registration</h2>
         <?php if ($err): ?><div class="bg-red-100 text-red-700 p-3 rounded mb-4 text-sm font-medium"><?= htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
         <?php if ($msg): ?><div class="bg-green-100 text-green-700 p-3 rounded mb-4 text-sm font-medium"><?= htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
-        <form method="POST" action="register.php" class="space-y-4">
+        <form method="POST" action="register.php" autocomplete="off" class="space-y-4">
             <div>
                 <label class="block text-sm font-medium text-slate-700">Full Name / Business Name</label>
-                <input type="text" name="full_name" required class="w-full mt-1 p-2 border rounded">
+                <input type="text" name="full_name" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" required class="w-full mt-1 p-2 border rounded">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700">Email Address</label>
-                <input type="email" name="email" required class="w-full mt-1 p-2 border rounded">
+                <input type="email" name="email" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" required class="w-full mt-1 p-2 border rounded">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700">Password (Min 10 characters)</label>
                 <div class="relative mt-1">
-                    <input type="password" id="reg_password" name="password" minlength="10" required class="w-full p-2 border rounded password-field">
+                    <input type="password" id="reg_password" name="password" minlength="10" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" required class="w-full p-2 border rounded password-field">
                     <button type="button" onclick="togglePassword('reg_password', 'reg_eye_open', 'reg_eye_closed')" aria-label="Toggle password visibility" class="toggle-eye-btn absolute inset-y-0 right-3 flex items-center">
                         <svg id="reg_eye_open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
