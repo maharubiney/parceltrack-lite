@@ -162,7 +162,7 @@ div.bg-white a[href="create_rider.php"],
 div.bg-white a[href="assign_parcel.php"] {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'/%3E%3C/svg%3E") !important;
 }
-/
+
 div.bg-white a[href="seller_parcels.php"],
 div.bg-white a[href="admin_dashboard.php"],
 div.bg-white a[href="rider_parcels.php"],
@@ -244,4 +244,21 @@ td {
 
 tr:hover td {
     background: rgba(56, 189, 248, 0.12) !important;
+}
+
+div.bg-white form:not(.flex) {
+    max-width: 520px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+div.bg-white form:not(.flex) input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+div.bg-white form:not(.flex) select,
+div.bg-white form:not(.flex) textarea,
+div.bg-white form:not(.flex) button[type="submit"] {
+    width: 100% !important;
+}
+
+div.bg-white > p {
+    text-align: center !important;
 }
